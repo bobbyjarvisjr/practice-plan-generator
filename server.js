@@ -515,12 +515,12 @@ async function generatePlan(userMessage) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const message = await anthropic.messages.create({
       model: 'claude-sonnet-5-5',
-      max_tokens: 2000,
+      max_tokens: 4000,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: userMessage }]
     });
 
-    const raw = message.content[0].type === 'text' ? message.content[0].text : '';
+    const raw = message.content.filter(b => b.type === 'text').map(b => b.text).join('');
     const cleaned = raw.replace(/^```[\w]*\n?/, '').replace(/\n?```$/, '').trim();
 
     try {
