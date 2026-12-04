@@ -514,7 +514,7 @@ async function generatePlan(userMessage) {
   let lastError;
   for (let attempt = 0; attempt < 2; attempt++) {
     const message = await anthropic.messages.create({
-      model: 'claude-sonnet-4-5-20250929',
+      model: 'claude-sonnet-5-5',
       max_tokens: 2000,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: userMessage }]
