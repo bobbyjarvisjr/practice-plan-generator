@@ -3,29 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0908">
 <title>Your Free Practice Pathway · Bobby Jarvis Jr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* dark — hero only */
-  --d-bg:#0a0908;
-  --d-raise:#161311;
-  --d-line:#2a2624;
-  --d-ink:#f2ede7;
-  --d-dim:#a49c94;
-  /* light — questionnaire */
-  --bg:#ffffff;
-  --raise:#faf9f8;
-  --line:#e4e0dc;
-  --line-soft:#f0edea;
-  --ink:#17140f;
-  --ink-dim:#5f574f;
-  --ink-faint:#9a938b;
+  color-scheme:dark;
+  --bg:#0a0908;
+  --raise:#161311;
+  --line:#4a433d;
+  --line-soft:#2a2624;
+  --ink:#f2ede7;
+  --ink-dim:#c8c0b7;
+  --ink-faint:#a49c94;
   --accent:#ff5a3c;
-  --accent-soft:#fff1ed;
-  --accent-line:#ffc9bc;
+  --accent-text:#ff5a3c;   /* accent when it's used for words */
+  --on-accent:#140806;     /* words sitting on an orange button */
+  --accent-soft:#21120e;
+  --accent-line:#7a3626;
   --display:'Bebas Neue',Impact,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   --body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -42,11 +39,10 @@ body{
   transition:background .5s ease;
 }
 ::selection{background:var(--accent);color:#fff}
-/* dark mode applies ONLY while the hero is showing */
-body.hero-mode{background:var(--d-bg);color:var(--d-ink)}
-body.hero-mode::before{
+/* warm glow at the top of the page */
+body::before{
   content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 92% 60% at 50% -8%, rgba(255,90,60,.09), transparent 70%);
+  background:radial-gradient(ellipse 92% 60% at 50% -8%, rgba(255,90,60,.10), transparent 70%);
 }
 
 /* ---------- progress ---------- */
@@ -54,7 +50,6 @@ body.hero-mode::before{
   position:fixed;top:0;left:0;right:0;height:3px;
   background:var(--line-soft);z-index:50;
 }
-body.hero-mode .progress-rail{background:transparent}
 .progress-fill{
   height:100%;width:0%;background:var(--accent);
   transition:width .45s var(--ease);
@@ -74,10 +69,8 @@ body.hero-mode .progress-rail{background:transparent}
   font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-faint);
 }
-body.hero-mode .topbar{color:var(--d-dim)}
 .topbar .mark{color:var(--ink);letter-spacing:.2em}
-body.hero-mode .topbar .mark{color:var(--d-ink)}
-.topbar .mark em{color:var(--accent);font-style:normal}
+.topbar .mark em{color:var(--accent-text);font-style:normal}
 .counter{font-variant-numeric:tabular-nums}
 
 .panel{
@@ -132,7 +125,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 .legend-row + .legend-row{border-top:1px solid var(--line-soft)}
 .legend-row b{
   font-family:var(--display);font-size:26px;line-height:1;
-  color:var(--accent);min-width:22px;font-weight:400;
+  color:var(--accent-text);min-width:22px;font-weight:400;
 }
 .legend-row span{font-size:15.5px;color:var(--ink-dim)}
 
@@ -141,7 +134,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
   font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--ink-faint);margin-bottom:18px;
 }
-.q-section b{color:var(--accent);font-weight:500}
+.q-section b{color:var(--accent-text);font-weight:500}
 .q-text{
   font-family:var(--display);
   font-size:clamp(32px,5.6vw,52px);
@@ -169,10 +162,14 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
   color:var(--ink-faint);
   transition:border-color .13s,background .13s,color .13s,transform .13s,box-shadow .13s;
 }
-.opt:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+@media (hover:hover){
+  .opt:hover{border-color:var(--accent);color:var(--accent-text);transform:translateY(-3px)}
+}
+.opt-label{display:none}
+.list-only{display:none}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt.chosen{
-  background:var(--accent);border-color:var(--accent);color:#fff;
+  background:var(--accent);border-color:var(--accent);color:var(--on-accent);
   transform:translateY(-2px);
   box-shadow:0 10px 24px -10px rgba(255,90,60,.6);
 }
@@ -192,7 +189,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
   transition:color .15s,border-color .15s,background .15s;
 }
 .anchor.live{color:var(--ink);border-left-color:var(--accent);background:var(--accent-soft)}
-.anchor b{font-family:var(--mono);font-size:12px;color:var(--accent);margin-right:11px;letter-spacing:.1em}
+.anchor b{font-family:var(--mono);font-size:12px;color:var(--accent-text);margin-right:11px;letter-spacing:.1em}
 
 /* checkboxes */
 .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:8px}
@@ -230,13 +227,14 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
   transition:border-color .18s;
 }
 .field input::placeholder{color:var(--ink-faint)}
+.field input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 1000px var(--bg) inset;caret-color:var(--ink)}
 .field input:focus{outline:none;border-bottom-color:var(--accent)}
 .consent{font-size:13px;color:var(--ink-faint);line-height:1.6;max-width:50ch;margin-top:20px;font-weight:300}
 
 /* buttons */
 .btn{
   font-family:var(--display);font-size:19px;letter-spacing:.06em;text-transform:uppercase;
-  background:var(--accent);color:#fff;border:0;border-radius:2px;
+  background:var(--accent);color:var(--on-accent);border:0;border-radius:2px;
   padding:16px 34px;cursor:pointer;
   display:inline-flex;align-items:center;gap:11px;
   transition:transform .15s,filter .15s,box-shadow .15s;
@@ -329,7 +327,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
   color:var(--ink-faint);
 }
 .r-meta b{color:var(--ink);font-weight:500}
-.r-meta .sep{color:var(--accent)}
+.r-meta .sep{color:var(--accent-text)}
 
 /* ---------- generic block ---------- */
 .r-block{padding-top:46px;margin-top:46px;border-top:1px solid var(--line)}
@@ -364,7 +362,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 .r-weak-row:last-child{border-bottom:1px solid var(--line-soft)}
 .r-weak-label{
   font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--accent);line-height:1.5;padding-top:2px;
+  color:var(--accent-text);line-height:1.5;padding-top:2px;
 }
 .r-weak-body p{font-size:16px;line-height:1.62;color:var(--ink-dim);font-weight:300;max-width:52ch}
 .r-weak-body p + p{
@@ -375,7 +373,8 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 /* ---------- misdiagnosis — the signature block ---------- */
 .r-mis{
   position:relative;
-  background:var(--ink);
+  background:var(--raise);
+  border:1px solid var(--line);
   border-radius:4px;
   border-top:3px solid var(--accent);
   padding:44px 40px 40px;
@@ -389,7 +388,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 .r-mis-tag{
   position:relative;
   display:inline-flex;align-items:center;gap:9px;
-  color:var(--accent);
+  color:var(--accent-text);
   font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
   margin-bottom:20px;
 }
@@ -398,7 +397,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 }
 .r-mis p{
   position:relative;
-  font-size:clamp(19px,2.5vw,23px);line-height:1.52;color:#f2ede7;font-weight:300;
+  font-size:clamp(19px,2.5vw,23px);line-height:1.52;color:var(--ink);font-weight:300;
   max-width:46ch;margin:0;letter-spacing:-.004em;
 }
 
@@ -444,7 +443,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 .r-step-node{
   position:absolute;left:-78px;top:0;
   width:48px;height:48px;border-radius:50%;
-  background:var(--accent);color:#fff;
+  background:var(--accent);color:var(--on-accent);
   display:flex;align-items:center;justify-content:center;
   font-family:var(--display);font-size:24px;line-height:1;
   letter-spacing:.03em;
@@ -474,7 +473,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 }
 .r-study-name{
   font-family:var(--display);font-size:23px;line-height:1.05;letter-spacing:.02em;
-  text-transform:uppercase;color:var(--accent);
+  text-transform:uppercase;color:var(--accent-text);
 }
 .r-step-why{
   font-size:17.5px;line-height:1.66;color:var(--ink-dim);font-weight:300;
@@ -488,7 +487,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 }
 .r-cell-label{
   font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:10px;
+  color:var(--accent-text);margin-bottom:10px;
 }
 .r-step-signal p{font-size:16.5px;line-height:1.62;color:var(--ink-dim);font-weight:300;margin:0;max-width:54ch}
 
@@ -499,7 +498,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
   background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:2px;
   font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-dim);
 }
-.r-step-tag b{color:var(--accent);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px}
+.r-step-tag b{color:var(--accent-text);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px}
 .r-step-tag .tag-key{
   font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);
 }
@@ -510,7 +509,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
   margin-top:24px;
 }
 .r-unlocks-arrow{
-  font-family:var(--mono);font-size:14px;color:var(--accent);line-height:1.5;flex-shrink:0;
+  font-family:var(--mono);font-size:14px;color:var(--accent-text);line-height:1.5;flex-shrink:0;
 }
 .r-unlocks p{font-size:15px;line-height:1.6;color:var(--ink-faint);font-weight:300;max-width:50ch;margin:0}
 
@@ -536,7 +535,7 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 .r-rep-skill{
   display:inline-block;
   font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--accent);border:1px solid var(--accent-line);background:var(--accent-soft);
+  color:var(--accent-text);border:1px solid var(--accent-line);background:var(--accent-soft);
   padding:4px 9px;border-radius:2px;
 }
 .r-rep-intro{
@@ -561,13 +560,13 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
 }
 .r-ps-label{
   font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:14px;
+  color:var(--accent-text);margin-bottom:14px;
 }
 .r-ps p{
   font-size:17px;line-height:1.68;color:var(--ink-dim);font-weight:300;
   max-width:56ch;margin:0;
 }
-.r-ps a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line)}
+.r-ps a{color:var(--accent-text);text-decoration:none;border-bottom:1px solid var(--accent-line)}
 .r-ps a:hover{border-bottom-color:var(--accent)}
 
 .r-foot{
@@ -599,6 +598,72 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
   .anchor{font-size:15px;margin-top:18px}
   .nav-hint{display:none}
 }
+
+/* ============================================================
+   PHONES AND TOUCH SCREENS
+   There's no hover on a touch screen, so the row of numbers
+   becomes a list of full-width buttons with the meaning on each.
+   ============================================================ */
+@media (max-width:620px), (hover:none){
+  .list-only{display:block}
+  .row-only,.scale-ends,.anchor,.nav-hint{display:none!important}
+  .stage{min-height:0}
+  .topbar{padding-top:20px}
+  .panel{padding:28px 0 28px}
+  .q-section{margin-bottom:8px}
+  #questions .q-text{font-size:34px;margin-bottom:16px}
+  #questions .q-sub{margin:-8px 0 16px}
+  #questions .q-sub-lede{margin:-4px 0 26px}
+  .scale-wrap{margin-top:0}
+  .scale{grid-template-columns:1fr;gap:8px}
+  .opt{
+    justify-content:flex-start;gap:15px;
+    height:auto;min-height:52px;padding:7px 14px;
+    background:var(--raise);border-width:1px;
+    font-size:26px;color:var(--accent-text);
+  }
+  .opt-num{flex:none;width:14px}
+  .opt-label{display:block;font-family:var(--body);font-size:16px;line-height:1.3;color:var(--ink)}
+  .opt.chosen{transform:none;box-shadow:none}
+  .opt.chosen .opt-label{color:var(--on-accent)}
+  /* Back sits under the answers instead of floating over them */
+  .navbar{position:relative;background:none;padding:0 24px 28px}
+  .navbar .btn-ghost{border:0;padding:10px 0;color:var(--ink-faint)}
+}
+@media (max-width:620px){
+  .panel .btn{width:100%;justify-content:center}
+}
+
+/* ============================================================
+   PRINTING: black on white, so nobody's ink gets destroyed
+   ============================================================ */
+@media print{
+  :root{
+    color-scheme:light;
+    --bg:#ffffff;--raise:#ffffff;--line:#cfc9c3;--line-soft:#e4e0dc;
+    --ink:#17140f;--ink-dim:#3d372f;--ink-faint:#5f574f;
+    --accent-text:#b93a1f;--on-accent:#17140f;
+    --accent-soft:#ffffff;--accent-line:#cfc9c3;
+  }
+  *,*::before,*::after{transition:none!important}
+  html,body{height:auto;background:#fff;color:var(--ink)}
+  body::before,.r-mis::before,.progress-rail,.navbar{display:none!important}
+  .stage{display:block;min-height:0;padding:0}
+  .panel{display:block;padding:20px 0 0}
+  .panel-inner{max-width:none}
+  .results.on{animation:none;margin:0}
+  .js-reveal{opacity:1!important;transform:none!important}
+  .r-path.js-draw::before{transform:none!important}
+  .r-path::before{width:0;border-left:1px solid var(--line);background:none}
+  .r-path.js-draw .r-step-node{transform:none!important;opacity:1!important}
+  .r-step-node{background:#fff;border:1.5px solid var(--accent-text);box-shadow:0 0 0 5px #fff}
+  .r-headline{font-size:38px}
+  .r-block{padding-top:24px;margin-top:24px}
+  .r-mis{padding:22px 24px;margin-top:26px}
+  .r-step{padding-bottom:26px}
+  .r-step,.r-mis,.r-weak-row,.r-ps{break-inside:avoid}
+  .r-label{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -619,9 +684,10 @@ body.hero-mode .topbar .mark{color:var(--d-ink)}
       <section class="screen active" id="screen-setup">
         <div class="q-section">How this works</div>
         <div class="q-text">Rate yourself,<br>honestly.</div>
-        <p class="setup-lede">I'm going to ask you some questions about different parts of your playing. For each one, give yourself a score out of six.</p>
+        <p class="setup-lede row-only">I'm going to ask you some questions about different parts of your playing. For each one, give yourself a score out of six.</p>
+        <p class="setup-lede list-only">I'm going to ask you some questions about different parts of your playing. Tap the answer that sounds most like you.</p>
 
-        <div class="legend">
+        <div class="legend row-only">
           <div class="legend-row"><b>0</b><span>No knowledge at all</span></div>
           <div class="legend-row"><b>1</b><span>Started learning it, not using it yet</span></div>
           <div class="legend-row"><b>2</b><span>Just starting to implement it</span></div>
@@ -702,6 +768,59 @@ const ANCHORS = [
   "Confident and fluent",
   "Mastered across the whole neck"
 ];
+
+/* Questions where the usual wording doesn't fit get their own seven answers,
+   0 to 6. Each number still means roughly the same level.
+   If you change these, change the matching list in server.js too (search for
+   "DIFFERENT WORDING"), so the AI knows what the person actually picked. */
+const CUSTOM_ANCHORS = {
+  harmonized_major_scale: [
+    "No idea",
+    "Heard of it, couldn't explain it",
+    "Get it on paper, can't use it yet",
+    "Can work it out if I stop and think",
+    "Know it in the common keys",
+    "Know it in most keys",
+    "Any key, straight away"
+  ],
+  timing: [
+    "Never really worked on it",
+    "I lose the beat a lot",
+    "OK on simple stuff, if I go slow",
+    "Fine with a backing track, I drift without one",
+    "Solid, but tricky bits throw me",
+    "Solid, even on my own",
+    "Locked in. I can push it or sit back on purpose"
+  ],
+  bending_accuracy: [
+    "Can't really bend yet",
+    "I bend, but it's a guess where it lands",
+    "Small bends are OK, big ones fall short",
+    "I hit the note if I concentrate",
+    "In tune mostly, the odd one's off",
+    "In tune without thinking about it",
+    "Any bend, any string, bang in tune"
+  ],
+  vibrato_control: [
+    "Don't use it yet",
+    "Tried it, sounds shaky",
+    "Getting there, but it's uneven",
+    "Sounds even if I concentrate",
+    "Sounds good most of the time",
+    "Comes naturally",
+    "Full control: fast, slow, wide or narrow"
+  ],
+  muting: [
+    "Never thought about it",
+    "Loads of ringing and string noise",
+    "Clean if I play slowly",
+    "Clean if I concentrate",
+    "Mostly clean, noise creeps in when I play fast",
+    "Clean without thinking about it",
+    "Dead clean, even loud with loads of gain"
+  ]
+};
+const anchorsFor = name => CUSTOM_ANCHORS[name] || ANCHORS;
 
 // section: label shown as eyebrow
 // unlock: fn(scores) -> bool  (undefined = always shown)
@@ -890,9 +1009,9 @@ function buildScreen(item){
     ${question.sub ? `<p class="q-sub">${question.sub}</p>` : ''}
     <div class="scale-wrap">
       <div class="scale">
-        ${ANCHORS.map((a,n) => `
-          <div class="opt" tabindex="0" data-score="${n}" data-anchor="${a}">
-            <input type="radio" name="${question.name}" value="${n}">${n}
+        ${anchorsFor(question.name).map((a,n) => `
+          <div class="opt" tabindex="0" role="button" aria-label="${n}: ${a}" data-score="${n}" data-anchor="${a}">
+            <input type="radio" name="${question.name}" value="${n}" tabindex="-1" aria-hidden="true"><span class="opt-num">${n}</span><span class="opt-label">${a}</span>
           </div>`).join('')}
       </div>
       <div class="scale-ends"><span>No idea</span><span>Mastered</span></div>
@@ -910,7 +1029,7 @@ function buildScreen(item){
       anchorOut.textContent = 'Pick a number, or press 0–6.';
       anchorOut.classList.remove('live');
     } else {
-      setAnchor(v, ANCHORS[v]);
+      setAnchor(v, anchorsFor(question.name)[v]);
     }
   };
 
@@ -943,7 +1062,7 @@ function markChosen(item){
       out.textContent = 'Pick a number, or press 0\u20136.';
       out.classList.remove('live');
     } else {
-      out.innerHTML = '<b>' + val + '</b>' + ANCHORS[val];
+      out.innerHTML = '<b>' + val + '</b>' + anchorsFor(item.question.name)[val];
       out.classList.add('live');
     }
   }
@@ -989,7 +1108,7 @@ function pick(name, value){
       return;
     }
     if (nextIdx < queue.length) show(nextIdx);
-  }, 180);
+  }, 260);
 }
 
 function showCaptureGate(btnText){
@@ -1267,7 +1386,7 @@ function initReveals(){
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
 
-  const blocks = resultsEl.querySelectorAll('.r-block, .r-mis, .r-ps, .r-foot');
+  const blocks = resultsEl.querySelectorAll('.r-block, .r-mis, .r-ps');
   blocks.forEach(b => b.classList.add('js-reveal'));
 
   const path = resultsEl.querySelector('.r-path');
