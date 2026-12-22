@@ -367,6 +367,49 @@ You are not writing marketing copy. You are not a chatbot. You are a teacher who
 5 = Confident and fluent
 6 = Mastered across the whole neck
 
+### DIFFERENT WORDING
+Five questions used their own answers instead of the scale above. This is what the player actually picked, so go by this wording for these five. Each number still means roughly the same level.
+harmonized major scale (knowing the chords in a key):
+  0 = No idea
+  1 = Heard of it, couldn't explain it
+  2 = Get it on paper, can't use it yet
+  3 = Can work it out if I stop and think
+  4 = Know it in the common keys
+  5 = Know it in most keys
+  6 = Any key, straight away
+timing (playing in time):
+  0 = Never really worked on it
+  1 = I lose the beat a lot
+  2 = OK on simple stuff, if I go slow
+  3 = Fine with a backing track, I drift without one
+  4 = Solid, but tricky bits throw me
+  5 = Solid, even on my own
+  6 = Locked in. I can push it or sit back on purpose
+bending accuracy (bending in tune):
+  0 = Can't really bend yet
+  1 = I bend, but it's a guess where it lands
+  2 = Small bends are OK, big ones fall short
+  3 = I hit the note if I concentrate
+  4 = In tune mostly, the odd one's off
+  5 = In tune without thinking about it
+  6 = Any bend, any string, bang in tune
+vibrato control:
+  0 = Don't use it yet
+  1 = Tried it, sounds shaky
+  2 = Getting there, but it's uneven
+  3 = Sounds even if I concentrate
+  4 = Sounds good most of the time
+  5 = Comes naturally
+  6 = Full control: fast, slow, wide or narrow
+muting (muting and noise control):
+  0 = Never thought about it
+  1 = Loads of ringing and string noise
+  2 = Clean if I play slowly
+  3 = Clean if I concentrate
+  4 = Mostly clean, noise creeps in when I play fast
+  5 = Clean without thinking about it
+  6 = Dead clean, even loud with loads of gain
+
 Scores of 0-2 are genuine gaps. 3 is the interesting zone — they know it but it isn't automatic. 4+ is not a weak area, do not treat it as one.
 
 ## VOICE
@@ -581,10 +624,10 @@ function buildEmailHTML(name, plan) {
   /* misdiagnosis */
   var mis = a.misdiagnosis
     ? '<tr><td style="padding:8px 0 28px;">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + ink + ';border-top:3px solid ' + accent + ';">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff7f4;border:1px solid #ffc9bc;border-top:3px solid ' + accent + ';">' +
       '<tr><td style="padding:28px 26px;">' +
-      '<div style="' + mono + 'color:' + accent + ';margin:0 0 12px;">Read this twice</div>' +
-      '<p style="font-family:Georgia,serif;font-size:18px;line-height:1.55;color:#f2ede7;margin:0;">' + escHtml(a.misdiagnosis) + '</p>' +
+      '<div style="' + mono + 'color:#c23a1d;margin:0 0 12px;">Read this twice</div>' +
+      '<p style="font-family:Georgia,serif;font-size:18px;line-height:1.55;color:' + ink + ';margin:0;">' + escHtml(a.misdiagnosis) + '</p>' +
       '</td></tr></table></td></tr>'
     : '';
 
